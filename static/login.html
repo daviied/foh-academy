@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FOH Academy</title>
+<meta name="description" content="Hands-on training for the X32 console">
+<meta name="theme-color" content="#1a1c1e">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="login">
+<main>
+  <section class="pitch" aria-hidden="true">
+    <div class="bank"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <section class="entry">
+    <p class="brand"><img src="/icons/icon.svg" alt="" width="40" height="40"><span id="school">FOH Academy</span></p>
+    <p class="lead">Learn the X32 on a working console, one step at a time.</p>
+    <form id="f" class="stack">
+      <h1 id="h">Log in</h1>
+      <label class="field" data-up hidden><span>Name</span><input name="name" maxlength="60" autocomplete="name"></label>
+      <label class="field"><span>Username</span><input name="username" required maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <label class="field"><span>Password</span><input name="password" type="password" required maxlength="200" autocomplete="current-password"><small data-up hidden>8 characters or more.</small></label>
+      <label class="sr" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p id="err" class="err" role="alert" hidden></p>
+      <button id="go" class="btn pri">Log in</button>
+    </form>
+    <p id="swap" hidden><span></span> <button type="button" class="link"></button></p>
+  </section>
+</main>
+<script type="module" src="/js/login.js"></script>
+</body>
+</html>

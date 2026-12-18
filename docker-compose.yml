@@ -1,0 +1,30 @@
+name: foh-academy
+services:
+  foh-academy:
+    image: ghcr.io/daviied/foh-academy:latest
+    container_name: foh-academy
+    restart: unless-stopped
+    ports:
+      - "8093:8080"
+    environment:
+      ADMIN_USER: "admin"
+      ADMIN_PASSWORD: "change-this-password" # minimum 8 characters, the server does not start with this default
+      TRUST_PROXY: "1" # 1 = behind nginx, 0 = direct access
+      SESSION_DAYS: "30"
+    volumes:
+      - /DATA/AppData/foh-academy:/data # accounts, courses and results
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+x-casaos:
+  architectures: [amd64, arm64]
+  main: foh-academy
+  category: Education
+  title:
+    en_us: FOH Academy
+  description:
+    en_us: Hands-on training courses for the X32 console
+  icon: https://raw.githubusercontent.com/daviied/foh-academy/main/static/icons/icon-512.png
+  index: /
+  port_map: "8093"
+  scheme: http

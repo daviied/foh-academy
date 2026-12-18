@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Console</title>
+<meta name="theme-color" content="#121314">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="panel" aria-label="Console display section">
+    <div id="lip"></div>
+    <div id="glass">
+      <canvas id="lcd" width="800" height="480" role="img" aria-label="Console display"></canvas>
+      <canvas id="leds" width="110" height="242" role="img" aria-label="M/C solo, left and right level meters"></canvas>
+    </div>
+    <div id="encs">
+      <button class="enc" aria-label="Encoder 1"><i></i></button><button class="enc" aria-label="Encoder 2"><i></i></button><button class="enc" aria-label="Encoder 3"><i></i></button>
+      <button class="enc" aria-label="Encoder 4"><i></i></button><button class="enc" aria-label="Encoder 5"><i></i></button><button class="enc" aria-label="Encoder 6"><i></i></button>
+    </div>
+    <div id="keys">
+      <button data-key="HOME" class="g">HOME</button><button data-key="METERS">METERS</button><button data-key="ROUTING">ROUTING</button><button data-key="SETUP">SETUP</button>
+      <button data-key="LIBRARY">LIBRARY</button><button data-key="EFFECTS">EFFECTS</button><button data-key="MUTE GRP" class="r">MUTE GRP</button><button data-key="UTILITY" class="g">UTILITY</button>
+    </div>
+    <div id="layer"><span>LAYER</span><button data-key="UP" aria-label="Layer up"><svg viewBox="0 0 10 10"><path d="M5 2 9 8H1z"/></svg></button><button data-key="DOWN" aria-label="Layer down"><svg viewBox="0 0 10 10"><path d="M5 8 1 2h8z"/></svg></button></div>
+    <div id="page"><span>PAGE SELECT</span><button data-key="LEFT" aria-label="Page left, no"><svg viewBox="0 0 10 10"><path d="M2 5 8 1v8z"/></svg></button><button data-key="RIGHT" aria-label="Page right, yes"><svg viewBox="0 0 10 10"><path d="M8 5 2 1v8z"/></svg></button></div>
+    <div id="mic"><b></b><b></b><b></b></div>
+  </section>
+</main>
+<section id="desk" aria-label="Fader section"></section>
+<nav id="bar" aria-label="Trainer controls">
+  <div class="grp views"><button data-view="screen">Screen</button><button data-view="both">Both</button><button data-view="faders">Faders</button></div>
+  <div class="grp free" title="SELECT key on the console"><span class="cap">Select</span><button data-act="prev" aria-label="Previous channel">&#9664;</button><label class="pick"><span id="chl">CH 1</span><select id="chs" aria-label="Selected channel"></select></label><button data-act="next" aria-label="Next channel">&#9654;</button></div>
+  <div class="grp"><span class="cap">View keys</span><button data-key="MONITOR">Monitor</button><button data-key="USB">USB</button><button data-key="SCENES">Scenes</button><button data-key="ASSIGN">Assign</button></div>
+  <div class="grp end free"><button data-act="sig" class="on" aria-pressed="true">Signal</button><button data-act="demo">Reset</button><button data-act="full">Full screen</button><button data-act="help">Help</button></div>
+</nav>
+<div id="toast" role="status"></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<dialog id="help"><form method="dialog"><h2>How to operate the trainer</h2>
+<table>
+<tr><th>Turn an encoder</th><td>Scroll the mouse wheel on it, or drag it. Keys <kbd>Q</kbd>–<kbd>Y</kbd> turn encoders 1–6 up. Keys <kbd>A</kbd>–<kbd>H</kbd> turn them down.</td></tr>
+<tr><th>Push an encoder</th><td>Click or tap it, or use keys <kbd>1</kbd>–<kbd>6</kbd>.</td></tr>
+<tr><th>Page select</th><td>Keys <kbd>←</kbd> <kbd>→</kbd>. In a popup: ◀ = NO, ▶ = YES.</td></tr>
+<tr><th>Layer</th><td>Keys <kbd>↑</kbd> <kbd>↓</kbd>.</td></tr>
+<tr><th>Select a channel</th><td>Use the bar below the panel, or keys <kbd>[</kbd> <kbd>]</kbd>.</td></tr>
+<tr><th>Center a value</th><td>Right-click the encoder (trainer only).</td></tr>
+<tr><th>Name editor</th><td>Use encoders 4–6, or type on the keyboard.</td></tr>
+</table>
+<p>The bar below the panel replaces keys that are on other sections of the console. Use Screen, Both and Faders to select what you see. Drag a fader or scroll the wheel on it. The console does not have a touch screen, so the display does not react to clicks.</p>
+<p class="dim">Unofficial trainer. It makes no sound and does not connect to a console. X32 is a trademark of its owner, who has no connection with this project.</p>
+<button value="ok" class="pri">Close</button></form></dialog>
+<dialog id="reset"><form method="dialog"><h2>Load the demo show?</h2><p>This deletes your settings, scenes and presets in this browser. Make a backup first if you want to keep them.</p><div class="row"><button type="button" data-act="exp">Export backup</button><button type="button" data-act="imp">Import backup</button></div><div class="row"><button value="no">Cancel</button><button value="ok" class="pri">Load demo show</button></div></form></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
